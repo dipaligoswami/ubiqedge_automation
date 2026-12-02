@@ -8,4 +8,9 @@ export const users = {
     username: "actiontaker",
     password: "Action@123",
   },
+
+  invalidUser: {
+    username: "viewer",
+    password: "Invalid@123",
+  },
 };
