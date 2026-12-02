@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("Acknowledge alert from ActionTaker account", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto('/');
   await page.locator("#usernameInput").fill("actiontaker");
   await page.locator("#passwordInput").fill("Action@123");
   await page.locator("#loginBtn").click();
