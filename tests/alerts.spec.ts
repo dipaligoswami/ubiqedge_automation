@@ -3,15 +3,17 @@ import { test, expect } from "../Views/fixtures/auth.fixture";
 test("Verify alert severity filter", async ({ viewerPage }) => {
   await viewerPage.goto("/Alerts");
 
-  await viewerPage.locator('select[name="severity"]').selectOption("Critical");
+  await viewerPage
+    .locator('select[name="severity"]')
+    .selectOption("Critical");
 
   await viewerPage
-    .getByRole("button", {
-      name: "Filter",
-    })
+    .getByRole("button", { name: "Filter" })
     .click();
 
-  const severityBadges = viewerPage.locator("#active-alerts-list .badge");
+  const severityBadges = viewerPage.locator(
+    "#active-alerts-list .badge"
+  );
 
   await expect(severityBadges.first()).toBeVisible();
 
