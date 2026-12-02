@@ -1,29 +1,23 @@
-import { test, expect } from "@playwright/test";
+import { test } from "@playwright/test";
+import { LoginPage } from "../Views/pages/login.page";
+import { users } from "../Views/test-data/users";
 
 test("Viewer Login and Logout", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#usernameInput").fill("viewer");
-  await page.locator("#passwordInput").fill("Viewer@123");
-  await page.locator("#loginBtn").click();
+  const loginPage = new LoginPage(page);
 
-  await expect(page.locator("#userMenuBtn")).toBeVisible();
+  await loginPage.goto();
 
-  await page.locator("#userMenuBtn").click();
-  await page.locator("#logoutBtn").click();
+  await loginPage.login(users.viewer.username, users.viewer.password);
 
-  await expect(page.locator("#loginBtn")).toBeVisible();
+  await loginPage.logout();
 });
 
 test("ActionTaker Login and Logout", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#usernameInput").fill("actiontaker");
-  await page.locator("#passwordInput").fill("Action@123");
-  await page.locator("#loginBtn").click();
+  const loginPage = new LoginPage(page);
 
-  await expect(page.locator("#userMenuBtn")).toBeVisible();
+  await loginPage.goto();
 
-  await page.locator("#userMenuBtn").click();
-  await page.locator("#logoutBtn").click();
+  await loginPage.login(users.actionTaker.username, users.actionTaker.password);
 
-  await expect(page.locator("#loginBtn")).toBeVisible();
+  await loginPage.logout();
 });
